@@ -8,7 +8,7 @@
 (function () {
   // >>> EDIT THIS after your Render service is created. <<<
   // Only the address: no "https://", no trailing "/".  Example: 'quiettracker.onrender.com'
-  var RENDER_BACKEND = 'quiettracker.onrender.com';
+  var RENDER_BACKEND = 'quiet-tracker-fwjd.onrender.com';
 
   var params = new URLSearchParams(window.location.search);
   var host = params.get('backend');
