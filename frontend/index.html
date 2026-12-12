@@ -1,0 +1,131 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietTracker</title>
+  <meta name="description" content="Live classroom and office noise monitoring">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/favicon.svg" alt="" width="38" height="38">
+      <div>
+        <h1>QuietTracker</h1>
+        <p>Live noise monitoring</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="switch">
+        <input type="checkbox" id="soundToggle">
+        <span>Alert sound</span>
+      </label>
+
+      <div class="conn" id="connStatus" data-state="connecting" role="status">
+        <span class="dot"></span>
+        <span id="connText">Connecting…</span>
+      </div>
+
+      <button type="button" class="btn" id="monitorBtn">
+        Enter Full Screen
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <section class="welcome">
+      <div>
+        <p class="welcome-label">NOISE MONITORING SYSTEM</p>
+        <h2>Welcome to QuietTracker</h2>
+        <p>
+          Monitor your environment's noise levels in real time.
+          View current readings, review previous measurements,
+          and receive alerts when noise exceeds the set limit.
+        </p>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="devices" aria-labelledby="devicesTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="devicesTitle">Current Noise Monitoring</h2>
+            <p class="muted">Live readings from connected devices</p>
+          </div>
+          <span class="muted" id="deviceCount"></span>
+        </div>
+
+        <div id="deviceGrid" class="device-grid"></div>
+
+        <div id="emptyDevices" class="empty">
+          <strong>Waiting for a device</strong>
+          <span>
+            Power on your ESP32. It appears here as soon as
+            it sends its first reading.
+          </span>
+        </div>
+      </section>
+
+      <aside class="alerts" aria-labelledby="alertsTitle">
+        <div class="section-head">
+          <h2 id="alertsTitle">
+            Alerts <span class="badge" id="alertBadge" hidden>0</span>
+          </h2>
+          <button type="button" class="btn btn-ghost" id="ackAll" disabled>
+            Acknowledge all
+          </button>
+        </div>
+
+        <ul id="alertList" class="alert-list"></ul>
+
+        <div id="emptyAlerts" class="empty">
+          <strong>No alerts</strong>
+          <span>
+            An alert is created when a room goes above its noise limit.
+          </span>
+        </div>
+      </aside>
+    </main>
+
+    <section class="history-section" aria-labelledby="historyTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="historyTitle">Past Noise Readings</h2>
+          <p class="muted">Previous measurements recorded by QuietTracker</p>
+        </div>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Noise Level</th>
+              <th>Date and Time</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="3" class="history-empty">
+                Waiting for recorded readings...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/socket.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
